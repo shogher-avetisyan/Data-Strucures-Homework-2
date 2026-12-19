@@ -1,0 +1,282 @@
+import java.util.Arrays;
+
+public class ArrayUtil {
+
+    // 1. Գրել method, որը տպում է int[] n array-ի դրական տարրերը։
+    public static void printPositive(int[] n) {
+        for (int i = 0; i < n.length; i++) {
+            if (n[i] > 0) {
+                System.out.println(n[i]);
+            }
+        }
+    }
+
+    // 2. Գրել method, որը տպում է short[] s array-ի էլեմենտները հակառակ հերթականությամբ
+    public static void printReverse(short[] s) {
+        for (int i = s.length - 1; i >= 0; i--) {
+            System.out.println(s[i]);
+        }
+    }
+
+    // 3. Գրել method, որը գտնում և տպում է long[] l array-ի ամենամեծ տարրը։
+    public static void printMax(long[] l) {
+        long max = l[0];
+        for (int i = 1; i < l.length; i++) {
+            if (l[i] > max) {
+                max = l[i];
+            }
+        }
+        System.out.println(max);
+    }
+
+    // 4. Գրել method, որը գտնում և տպում է float[] f array-ի ամենափոքր տարրը։
+    public static void printMin(float[] f) {
+        float min = f[0];
+        for (int i = 1; i < f.length; i++) {
+            if (f[i] < min) {
+                min = f[i];
+            }
+        }
+        System.out.println(min);
+    }
+
+    // 5. Գրել method, որը int[] n array-ի էլեմենտները և տեղափոխում int[] m array-ի մեջ։
+    public static void copyArray(int[] n, int[] m) {
+        for (int i = 0; i < n.length; i++) {
+            m[i] = n[i];
+        }
+        System.out.println(Arrays.toString(m));
+    }
+
+    // 6. Գրել method, որը ստեղծում է երկու նույն չափը ունեցող array-ներ գումարում է array -ի համապատասխան էլեմենտները և գրում երրորդ array-ի մեջ։
+    public static int[] sumArrays(int[] array1, int[] array2) {
+        int[] array3 = new int[array1.length];
+        for (int i = 0; i < array1.length; i++) {
+            array3[i] = array1[i] + array2[i];
+        }
+        System.out.println(Arrays.toString(array3));
+        return array3;
+    }
+
+    // 7. Գրել method, որը հաշվում է թե քանի անգամ է k թիվը հանդիպել array-ի Էլեմենտների մեջ։
+    public static int countOccurrences(int[] array, int k) {
+        int count = 0;
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == k) {
+                count++;
+            }
+        }
+        System.out.println(count);
+        return count;
+    }
+
+    // 8. Գրել method, որը տպում է բոլոր չկրկնվող եռյակները array -ի։ Եռյակներում թվերի դասավորությունը էական չէ:
+    public static void printUniqueTriples(int[] array) {
+        for (int i = 0; i < array.length; i++) {
+            for (int j = i + 1; j < array.length; j++) {
+                for (int k = j + 1; k < array.length; k++) {
+                    System.out.println("{" + array[i] + "," + array[j] + "," + array[k] + "}");
+                }
+            }
+        }
+    }
+
+    // 9. Դասավորել տրված թվերի հաջորդականության անդամները նվազման կարգով:
+    public static void sortDescending(int[] array) {
+        for (int i = 0; i < array.length; i++) {
+            for (int j = i + 1; j < array.length; j++) {
+                if (array[j] > array[i]) {
+                    int temp = array[i];
+                    array[i] = array[j];
+                    array[j] = temp;
+                }
+            }
+        }
+        System.out.println(Arrays.toString(array));
+    }
+
+    // 10. Դասավորել տրված ամբողջ թվերի հաջորդականության անդամներն անյպես, որ վերջում լինեն կենտերը:
+    public static void moveOddsToEnd(int[] array) {
+        int[] result = new int[array.length];
+        int index = 0;
+
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] % 2 == 0) {
+                result[index++] = array[i];
+            }
+        }
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] % 2 != 0) {
+                result[index++] = array[i];
+            }
+        }
+        System.out.println(Arrays.toString(result));
+    }
+
+    // 11. Տրված իրական թվերի հաջորդականությունից հեռացնել բոլոր զրոները։
+    public static double[] removeZeros(double[] array) {
+        int count = 0;
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] != 0) {
+                count++;
+            }
+        }
+
+        double[] result = new double[count];
+        int index = 0;
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] != 0) {
+                result[index++] = array[i];
+            }
+        }
+        System.out.println(Arrays.toString(result));
+        return result;
+    }
+
+    // 12. Տպել տրված թվերի հաջորդականության ամենաերկար աճող ենթահաջորդականությունը:
+    public static void printLongestIncreasingSubarray(int[] array) {
+        int bestStart = 0;
+        int bestLen = 1;
+        int start = 0;
+        int len = 1;
+
+        for (int i = 1; i < array.length; i++) {
+            if (array[i] >= array[i - 1]) {
+                len++;
+            } else {
+                if (len > bestLen) {
+                    bestLen = len;
+                    bestStart = start;
+                }
+                start = i;
+                len = 1;
+            }
+        }
+        if (len > bestLen) {
+            bestLen = len;
+            bestStart = start;
+        }
+
+        int[] sub = Arrays.copyOfRange(array, bestStart, bestStart + bestLen);
+        System.out.println(Arrays.toString(sub));
+    }
+
+    // 13. Ներածել n բնական թիվը 2-ական տեսքով՝ ստանալով 0-ներից ու 1-երից կազմված զանգված և արտածել n թվի 10-ական ներկայացումը:
+    public static int binaryToDecimal(int[] binaryArray) {
+        int decimal = 0;
+        for (int i = 0; i < binaryArray.length; i++) {
+            decimal = decimal * 2 + binaryArray[i];
+        }
+        System.out.println(decimal);
+        return decimal;
+    }
+
+    // 14. Տպել տրված մատրիցի գլխավորա անկյունագծից վերև բոլոր տարերը:
+    public static void printAboveMainDiagonal(int[][] matrix) {
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = i + 1; j < matrix[i].length; j++) {
+                System.out.println(matrix[i][j]);
+            }
+        }
+    }
+
+    // 15. Շրջել տրված ամբողջ թվերի քառակուսային մատրիցը գլխավոր անկյունագծի նկատմամբ:
+    public static void transposeSquareMatrix(int[][] matrix) {
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = i + 1; j < matrix.length; j++) {
+                int temp = matrix[i][j];
+                matrix[i][j] = matrix[j][i];
+                matrix[j][i] = temp;
+            }
+        }
+        for (int i = 0; i < matrix.length; i++) {
+            System.out.println(Arrays.toString(matrix[i]));
+        }
+    }
+
+    // 16. Տրված բնական թվերի քառակուսային մատրիցի համար արտածել YES, եթե նրա բոլոր տողերի տարրերի գումարը զույգ է։ NO հակառակ դեպքում։
+    public static void checkEvenRowSums(int[][] matrix) {
+        for (int i = 0; i < matrix.length; i++) {
+            int sum = 0;
+            for (int j = 0; j < matrix[i].length; j++) {
+                sum += matrix[i][j];
+            }
+            if (sum % 2 != 0) {
+                System.out.println("NO");
+                return;
+            }
+        }
+        System.out.println("YES");
+    }
+
+    public static void main(String[] args) {
+        // 1
+        printPositive(new int[]{-3, 0, 5, -1, 8, 2});
+
+        // 2
+        printReverse(new short[]{2, 5, 7});
+
+        // 3
+        printMax(new long[]{10L, -50L, 999L, 42L});
+
+        // 4
+        printMin(new float[]{3.5f, -1.2f, 0.0f, 8.1f});
+
+        // 5
+        int[] src = {1, 2, 3, 4};
+        int[] dst = new int[src.length];
+        copyArray(src, dst);
+
+        // 6
+        sumArrays(new int[]{1, 5, 6, 4, 7}, new int[]{7, 4, 2, 3, 5});
+
+        // 7
+        countOccurrences(new int[]{1, 5, 6, 4, 5}, 5);
+
+        // 8
+        printUniqueTriples(new int[]{1, 5, 6, 4});
+
+        // 9
+        sortDescending(new int[]{4, 1, 9, 2, 7});
+
+        // 10
+        moveOddsToEnd(new int[]{1, 5, 6, 4, 9, 7, 1});
+
+        // 11
+        removeZeros(new double[]{1, 0, 6, 4, 9, 0, 0});
+
+        // 12
+        printLongestIncreasingSubarray(new int[]{1, 5, 6, 4, 9, 0, 4, 7, 7, 9, 1});
+
+        // 13
+        binaryToDecimal(new int[]{1, 1, 0, 0, 1, 1});
+
+        // 14
+        printAboveMainDiagonal(new int[][]{
+                {1, 2, 3},
+                {4, 5, 6},
+                {7, 8, 9}
+        });
+
+        // 15
+        transposeSquareMatrix(new int[][]{
+                {1, 2, 3},
+                {4, 5, 6},
+                {7, 8, 9}
+        });
+
+        // 16
+        checkEvenRowSums(new int[][]{
+                {1, -1, 0, 0},
+                {2, -2, 1, -1},
+                {9, 7, 1, -17}
+        });
+
+        // 16
+        checkEvenRowSums(new int[][]{
+                {1, 2, 0, 0},
+                {2, -2, 1, -1},
+                {9, 7, 1, -17}
+        });
+    }
+}
